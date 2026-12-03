@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | GrandStay{% endblock %}
+{% block public_content %}
+<div class="login-page">
+  <div class="login-visual"><div class="login-brand"><span class="brand-icon">H</span> GrandStay</div><div class="visual-copy"><span class="eyebrow light">WELCOME TO GRANDSTAY</span><h1>Manage your hotel.<br>Make every stay special.</h1><p>A simple hotel administration system for managing rooms, guests, reservations and payments.</p></div><div class="visual-foot">HOTEL MANAGEMENT SYSTEM · MINOR PROJECT</div></div>
+  <div class="login-panel"><form class="login-card" method="POST"><span class="eyebrow">ADMIN PORTAL</span><h2>Sign in</h2><p class="muted">Enter your account details to continue.</p><label>Username</label><input name="username" placeholder="Enter username" required autocomplete="username"><label>Password</label><input name="password" type="password" placeholder="Enter password" required autocomplete="current-password"><button class="btn primary full" type="submit">Login to dashboard</button><div class="demo-note"><strong>Demo account</strong><br>Username: admin<br>Password: admin123</div></form></div>
+</div>
+{% endblock %}

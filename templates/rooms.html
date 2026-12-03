@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Rooms | GrandStay{% endblock %}
+{% block heading %}Room Management{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h2>Room inventory</h2><p class="muted">Create room records and manage their availability.</p></div></div>
+<div class="panel"><h3>Add new room</h3><form method="POST" class="form-grid" data-validate>
+<div><label>Room number *</label><input name="room_number" required placeholder="e.g. 301"></div>
+<div><label>Room type *</label><select name="room_type" required><option value="">Select type</option><option>Single</option><option>Double</option><option>Deluxe</option><option>Suite</option><option>Family</option></select></div>
+<div><label>Price per night (₹) *</label><input type="number" name="price" min="1" step="0.01" required placeholder="1500"></div>
+<div><label>Guest capacity *</label><input type="number" name="capacity" min="1" max="20" value="2" required></div>
+<div class="form-actions"><button class="btn primary">Add room</button></div>
+</form></div>
+<div class="panel"><div class="panel-title"><h3>All rooms</h3><span class="count">{{ rooms|length }} rooms</span></div><div class="table-wrap"><table><thead><tr><th>Room</th><th>Type</th><th>Price / night</th><th>Capacity</th><th>Status</th><th>Update status</th></tr></thead><tbody>
+{% for r in rooms %}<tr><td class="strong">{{ r.room_number }}</td><td>{{ r.room_type }}</td><td>₹{{ "%.2f"|format(r.price) }}</td><td>{{ r.capacity }} guests</td><td><span class="status {{ r.status|lower }}">{{ r.status }}</span></td><td><form class="inline-form" method="POST" action="{{ url_for('room_status', room_id=r.id) }}"><select name="status"><option value="Available" {{ 'selected' if r.status=='Available' }}>Available</option><option value="Maintenance" {{ 'selected' if r.status=='Maintenance' }}>Maintenance</option></select><button class="btn secondary small">Save</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No rooms available.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

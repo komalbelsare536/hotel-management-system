@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Hotel Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">H</span><div><strong>GrandStay</strong><small>Hotel Manager</small></div></div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">▦ Dashboard</a>
+      <a href="{{ url_for('customers') }}" class="{{ 'active' if request.endpoint == 'customers' else '' }}">♙ Customers</a>
+      <a href="{{ url_for('rooms') }}" class="{{ 'active' if request.endpoint == 'rooms' else '' }}">▣ Rooms</a>
+      <a href="{{ url_for('bookings') }}" class="{{ 'active' if request.endpoint in ['bookings','booking_status'] else '' }}">▤ Bookings</a>
+      <a href="{{ url_for('payments') }}" class="{{ 'active' if request.endpoint == 'payments' else '' }}">₹ Payments</a>
+      <a href="{{ url_for('reports') }}" class="{{ 'active' if request.endpoint == 'reports' else '' }}">▥ Reports</a>
+    </nav>
+    <div class="sidebar-bottom"><a href="{{ url_for('logout') }}">↪ Logout</a></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">HOTEL MANAGEMENT</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="admin-chip"><span class="avatar">A</span><span>Admin</span></div></header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer>GrandStay Hotel Management System · Academic Project</footer>
+  </main>
+</div>
+{% else %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category, message in messages %}<div class="alert {{ category }} login-alert">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block public_content %}{% endblock %}
+{% endif %}
+</body>
+</html>

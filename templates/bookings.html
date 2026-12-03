@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Bookings | GrandStay{% endblock %}
+{% block heading %}Bookings{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h2>Reservations</h2><p class="muted">Create bookings and manage guest check-in/check-out.</p></div></div>
+<div class="panel"><h3>Create a booking</h3>
+{% if not customers %}<div class="notice">Please add a customer before creating a booking.</div>{% elif not rooms %}<div class="notice">No available rooms found. Add a room or change its status to Available.</div>{% endif %}
+<form method="POST" class="form-grid" data-validate>
+<div><label>Customer *</label><select name="customer_id" required><option value="">Select customer</option>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }} · {{ c.phone }}</option>{% endfor %}</select></div>
+<div><label>Available room *</label><select name="room_id" id="roomSelect" required><option value="">Select room</option>{% for r in rooms %}<option value="{{ r.id }}" data-price="{{ r.price }}" data-capacity="{{ r.capacity }}">Room {{ r.room_number }} · {{ r.room_type }} · ₹{{ r.price }}/night · max {{ r.capacity }}</option>{% endfor %}</select></div>
+<div><label>Check-in date *</label><input type="date" name="check_in" id="checkIn" required></div>
+<div><label>Check-out date *</label><input type="date" name="check_out" id="checkOut" required></div>
+<div><label>Number of guests *</label><input type="number" name="guests" id="guestCount" min="1" value="1" required></div>
+<div class="estimate-box"><span>Estimated total</span><strong id="bookingEstimate">₹0.00</strong><small>Calculated using room price × nights</small></div>
+<div class="form-actions"><button class="btn primary" {{ 'disabled' if not customers or not rooms }}>Create booking</button></div>
+</form></div>
+<div class="panel"><div class="panel-title"><h3>Booking records</h3><span class="count">{{ bookings|length }} bookings</span></div><div class="table-wrap"><table><thead><tr><th>ID / Guest</th><th>Room</th><th>Stay</th><th>Guests</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td><strong>#{{ b.id }}</strong><br>{{ b.customer }}</td><td>{{ b.room_number }} · {{ b.room_type }}</td><td>{{ b.check_in }}<br><span class="muted">to {{ b.check_out }}</span></td><td>{{ b.guests }}</td><td>₹{{ "%.2f"|format(b.total_amount) }}</td><td><span class="status {{ b.status|lower|replace(' ','-') }}">{{ b.status }}</span></td><td><div class="action-stack">
+{% if b.status == 'Booked' %}<form method="POST" action="{{ url_for('booking_status', booking_id=b.id, action='checkin') }}"><button class="btn primary small">Check in</button></form><form method="POST" action="{{ url_for('booking_status', booking_id=b.id, action='cancel') }}" onsubmit="return confirmDelete('Cancel this booking?')"><button class="btn danger small">Cancel</button></form>
+{% elif b.status == 'Checked In' %}<form method="POST" action="{{ url_for('booking_status', booking_id=b.id, action='checkout') }}"><button class="btn secondary small">Check out</button></form>{% else %}<span class="muted">—</span>{% endif %}
+</div></td></tr>{% else %}<tr><td colspan="7" class="empty">No bookings created yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

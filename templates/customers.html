@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Customers | GrandStay{% endblock %}
+{% block heading %}Customers{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h2>Guest directory</h2><p class="muted">Add and manage hotel customer details.</p></div></div>
+<div class="panel"><h3>Add new customer</h3><form method="POST" class="form-grid" data-validate>
+  <div><label>Full name *</label><input name="name" required placeholder="e.g. Rahul Sharma"></div>
+  <div><label>Phone number *</label><input name="phone" required pattern="[0-9+ -]{7,15}" placeholder="e.g. 9876543210"></div>
+  <div><label>Email</label><input name="email" type="email" placeholder="guest@example.com"></div>
+  <div><label>Address</label><input name="address" placeholder="City, State"></div>
+  <div class="form-actions"><button class="btn primary">Add customer</button></div>
+</form></div>
+<div class="panel"><div class="panel-title"><h3>All customers</h3><span class="count">{{ customers|length }} records</span></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Action</th></tr></thead><tbody>
+{% for c in customers %}<tr><td>#{{ c.id }}</td><td class="strong">{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.email or '—' }}</td><td>{{ c.address or '—' }}</td><td><form method="POST" action="{{ url_for('delete_customer', customer_id=c.id) }}" onsubmit="return confirmDelete('Delete this customer?')"><button class="btn danger small">Delete</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No customers added yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

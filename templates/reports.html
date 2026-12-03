@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Reports | GrandStay{% endblock %}
+{% block heading %}Reports{% endblock %}
+{% block content %}
+<div class="section-heading"><div><h2>Hotel reports</h2><p class="muted">Booking status and payment summary.</p></div><button class="btn secondary" onclick="window.print()">Print report</button></div>
+<div class="stats-grid two"><div class="stat-card"><div class="stat-top"><span>Total recorded revenue</span><span class="stat-icon green">₹</span></div><strong>₹{{ "%.2f"|format(total_revenue) }}</strong><small>Sum of payments received</small></div><div class="stat-card"><div class="stat-top"><span>Total bookings</span><span class="stat-icon blue">▤</span></div><strong>{{ bookings|length }}</strong><small>Including cancelled bookings</small></div></div>
+<div class="panel"><div class="panel-title"><h3>Booking and balance report</h3></div><div class="table-wrap"><table><thead><tr><th>Booking</th><th>Customer</th><th>Room</th><th>Stay dates</th><th>Status</th><th>Total</th><th>Paid</th><th>Balance</th></tr></thead><tbody>
+{% for b in bookings %}<tr><td>#{{ b.id }}</td><td>{{ b.customer }}</td><td>{{ b.room_number }}</td><td>{{ b.check_in }}<br>to {{ b.check_out }}</td><td><span class="status {{ b.status|lower|replace(' ','-') }}">{{ b.status }}</span></td><td>₹{{ "%.2f"|format(b.total_amount) }}</td><td>₹{{ "%.2f"|format(b.paid) }}</td><td>₹{{ "%.2f"|format(b.total_amount-b.paid) }}</td></tr>{% else %}<tr><td colspan="8" class="empty">No report data available.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

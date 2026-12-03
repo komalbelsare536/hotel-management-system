@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | GrandStay{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h2>Welcome back, Admin 👋</h2><p class="muted">Here is what is happening at your hotel today.</p></div><span class="date-pill" id="todayDate"></span></div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Total Customers</span><span class="stat-icon blue">♙</span></div><strong>{{ stats.customers }}</strong><small>Registered guests</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Total Rooms</span><span class="stat-icon purple">▣</span></div><strong>{{ stats.rooms }}</strong><small>Rooms in the system</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Total Bookings</span><span class="stat-icon orange">▤</span></div><strong>{{ stats.bookings }}</strong><small>All reservations</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Payments Received</span><span class="stat-icon green">₹</span></div><strong>₹{{ "%.2f"|format(stats.revenue) }}</strong><small>Recorded payments</small></div>
+</div>
+<div class="section-heading"><div><h2>Recent bookings</h2><p class="muted">Latest reservations added to the system.</p></div><a class="btn secondary" href="{{ url_for('bookings') }}">View all bookings</a></div>
+<div class="table-wrap"><table><thead><tr><th>Booking ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody>
+{% for b in recent %}<tr><td>#{{ b.id }}</td><td class="strong">{{ b.customer }}</td><td>{{ b.room_number }}</td><td>{{ b.check_in }}</td><td>{{ b.check_out }}</td><td><span class="status {{ b.status|lower|replace(' ','-') }}">{{ b.status }}</span></td></tr>{% else %}<tr><td colspan="6" class="empty">No bookings yet. Add a customer and create your first booking.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
